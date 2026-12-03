@@ -545,4 +545,5 @@ a.mdbtn:hover{filter:brightness(.93)}
 .qlp img{height:78px;width:auto;display:block;margin:0}
 .qlp small{font-size:9px;line-height:1.2;color:#555;white-space:nowrap}
 @media(max-width:820px){.hero-right{margin-left:0;flex-wrap:wrap}}
-.site header.top .wrap,.hero .wrap{max-width:1240px}
+.site header.top .wrap,.hero .wrap{max-width:1400px;padding-left:40px;padding-right:40px}
+@media(max-width:820px){.site header.top .wrap,.hero .wrap{padding-left:20px;padding-right:20px}.hero-right{width:100%;justify-content:space-between;gap:20px}.qlp{margin-left:0}.qlp img{height:60px}}
