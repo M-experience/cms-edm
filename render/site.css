@@ -587,3 +587,4 @@ a.mdbtn:hover{filter:brightness(.93)}
 .carr-cta a+a{background:var(--navy)}
 .carr-ed .carr-ov{position:static;background:var(--navy);padding:18px 0;margin:0 0 14px;border-radius:6px}
 @media(max-width:820px){.hlogos .hl-t{display:none}.hlogos img{height:22px}.hlogos .hl-q img{height:32px}.carr-slogan{white-space:normal;font-size:30px}.carr-ov{align-items:flex-end;padding-bottom:70px;background:linear-gradient(transparent 20%,rgba(10,25,45,.65))}.carr-cta a{padding:12px 16px}}
+@media(max-width:820px){.carr:has(.carr-ov){height:540px}.carr-ov{align-items:flex-start;padding:32px 0 0;background:linear-gradient(rgba(10,25,45,.65),transparent 55%,rgba(10,25,45,.5))}.carr-s figcaption{font-size:16px}}
