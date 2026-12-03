@@ -600,3 +600,4 @@ a.mdbtn:hover{filter:brightness(.93)}
 .carr-slogan{font-size:clamp(34px,4.1vw,64px);margin-bottom:clamp(18px,2vw,30px)}
 @media(max-width:820px){.carr-slogan{font-size:38px}}
 .fwrap{grid-template-columns:minmax(0,355px) minmax(0,1fr) minmax(0,320px)}.fwrap>*{min-width:0}.fct{overflow-wrap:anywhere}@media(max-width:1000px){.fwrap{grid-template-columns:1fr}}
+.carr-ov .wrap{max-width:1400px;padding-left:40px;padding-right:40px}@media(max-width:820px){.carr-ov .wrap{padding-left:20px;padding-right:20px}}
