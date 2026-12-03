@@ -556,5 +556,5 @@ a.mdbtn:hover{filter:brightness(.93)}
 .hero-right .qlp{align-items:flex-start;text-align:left}
 .hero{padding-bottom:56px}
 @media(max-width:820px){.hero-right{margin-left:0;width:auto}}
-.hero .row{align-items:flex-start}
+.hero .row{align-items:flex-end}
 @media(min-width:821px){.hero .slogan{margin-left:clamp(40px,6vw,110px)}}
