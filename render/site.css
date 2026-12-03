@@ -607,3 +607,8 @@ a.mdbtn:hover{filter:brightness(.93)}
 .carr:has(.carr-ov) .carr-dots{right:50%;transform:translateX(50%)}
 .carr:has(.carr-ov) .carr-s figcaption{padding-right:340px}
 @media(max-width:820px){.carr-ov .carr-cta{position:static;margin-top:6px}.carr:has(.carr-ov) .carr-s figcaption{padding-right:6%}}
+/* pied de page : colonnes qui se resserrent puis passent à la ligne sans se chevaucher */
+.fcols{grid-template-columns:repeat(3,minmax(0,max-content))}
+@media(max-width:1300px){.fwrap{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.fwrap>.fct{grid-column:2}.copy{margin-top:24px!important}}
+@media(max-width:1000px){.fwrap{grid-template-columns:1fr}.fwrap>.fct{grid-column:auto}}
+@media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}.foot2{padding:32px 22px 48px}}
