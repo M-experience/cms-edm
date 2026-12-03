@@ -238,14 +238,14 @@ function norm(C){if(!C)return C;if(ORIGIN_RAW&&C!==ORIGIN_RAW){fillMissing(C,ORI
 const LOGOS=['img/logo-cnam.png','img/logo-edm.png'];
 
 /* ============ charte graphique (polices et couleurs) ============ */
-const FONTS={titres:['Outfit','Montserrat','Poppins','Lexend','Raleway','Work Sans','DM Sans','Nunito Sans','Playfair Display','Merriweather'],texte:['Outfit','Inter','Nunito Sans','Work Sans','DM Sans','Lexend','Source Sans 3','Raleway','Merriweather'],manuscrite:['Caveat Brush','Kalam','Gochi Hand','Patrick Hand','Permanent Marker','Shadows Into Light','Itim']};
+const FONTS={titres:['Outfit','Montserrat','Poppins','Lexend','Raleway','Work Sans','DM Sans','Nunito Sans','Playfair Display','Merriweather'],texte:['Outfit','Inter','Nunito Sans','Work Sans','DM Sans','Lexend','Source Sans 3','Raleway','Merriweather'],manuscrite:['Kerod Twenty Five','Caveat Brush','Kalam','Gochi Hand','Patrick Hand','Permanent Marker','Shadows Into Light','Itim']};
 const CHARTE_DEF={titres:'Outfit',texte:'Outfit',manuscrite:'Caveat Brush',navy:'#13395A',coral:'#FF5A5F',blue:'#5E7CA6',mist:'#C4CED6',majuscules:'oui',tailleTitres:'1'};
 function charteExtra(k){let x='';if(k.majuscules==='non')x+='.site h1,.site h2,.site h3,.site .pre,.site h2 span,.site h1 small{text-transform:none!important}';if(k.tailleTitres&&k.tailleTitres!=='1')x+=`.site h1,.site h2{zoom:${+k.tailleTitres}}`;return x;}
 function applyCharte(C){const k=Object.assign({},CHARTE_DEF,C&&C.charte||{});const r=document.documentElement.style;
  r.setProperty('--f-title',`"${k.titres}",sans-serif`);r.setProperty('--f-body',`"${k.texte}",system-ui,sans-serif`);r.setProperty('--f-hand',`"${k.manuscrite}",cursive`);
  r.setProperty('--navy',k.navy);r.setProperty('--coral',k.coral);r.setProperty('--blue',k.blue);r.setProperty('--mist',k.mist);
  let xs=document.getElementById('charteExtra');if(!xs){xs=document.createElement('style');xs.id='charteExtra';document.head.appendChild(xs);}xs.textContent=charteExtra(k);
- const fams=[...new Set([k.titres,k.texte,k.manuscrite])].filter(f=>!['Outfit','Caveat Brush'].includes(f));let l=document.getElementById('charteFonts');
+ const fams=[...new Set([k.titres,k.texte,k.manuscrite])].filter(f=>!['Outfit','Caveat Brush','Kerod Twenty Five'].includes(f));let l=document.getElementById('charteFonts');
  if(fams.length){if(!l){l=document.createElement('link');l.id='charteFonts';l.rel='stylesheet';document.head.appendChild(l);}const u='https://fonts.googleapis.com/css2?'+fams.map(f=>'family='+f.replace(/ /g,'+')+':wght@400;500;600;700').join('&')+'&display=swap';if(l.href!==u)l.href=u;}
 }
 function openCharte(){DRAFT.charte=Object.assign({},CHARTE_DEF,DRAFT.charte||{});const k=DRAFT.charte;
@@ -270,5 +270,5 @@ function sitePages(C){const out=[{route:'accueil',path:'',titre:C.site.nom}];
  C.masters.forEach(m=>out.push({route:'master-'+m.slug,path:(m.chemin||('master'+m.slug)),titre:'Master '+m.titre}));
  (C.pages||[]).forEach(p=>out.push({route:'page-'+p.slug,path:(p.chemin||p.slug),titre:p.titre}));return out;}
 function charteCSS(C){const k=Object.assign({},CHARTE_DEF,C&&C.charte||{});return `:root{--f-title:"${k.titres}",sans-serif;--f-body:"${k.texte}",system-ui,sans-serif;--f-hand:"${k.manuscrite}",cursive;--navy:${k.navy};--coral:${k.coral};--blue:${k.blue};--mist:${k.mist}}`+charteExtra(k);}
-function charteFontsURL(C){const k=Object.assign({},CHARTE_DEF,C&&C.charte||{});const f=[...new Set(['Outfit','Caveat Brush','Bitter','Russo One',k.titres,k.texte,k.manuscrite])];return 'https://fonts.googleapis.com/css2?'+f.map(x=>'family='+x.replace(/ /g,'+')+':wght@400;500;600;700').join('&').replace('family=Caveat+Brush:wght@400;500;600;700','family=Caveat+Brush').replace('family=Russo+One:wght@400;500;600;700','family=Russo+One').replace('family=Bitter:wght@400;500;600;700','family=Bitter:ital,wght@0,400;1,400')+'&display=swap';}
+function charteFontsURL(C){const k=Object.assign({},CHARTE_DEF,C&&C.charte||{});const f=[...new Set(['Outfit','Caveat Brush','Bitter','Russo One',k.titres,k.texte,k.manuscrite])].filter(x=>x!=='Kerod Twenty Five');return 'https://fonts.googleapis.com/css2?'+f.map(x=>'family='+x.replace(/ /g,'+')+':wght@400;500;600;700').join('&').replace('family=Caveat+Brush:wght@400;500;600;700','family=Caveat+Brush').replace('family=Russo+One:wght@400;500;600;700','family=Russo+One').replace('family=Bitter:wght@400;500;600;700','family=Bitter:ital,wght@0,400;1,400')+'&display=swap';}
 if(typeof module!=='undefined')module.exports={renderPage,sitePages,charteCSS,charteFontsURL,norm,setMode:(m,base)=>{MODE=m;ASSET_BASE=base||'';},setOrigin:(raw)=>{ORIGIN_RAW=JSON.parse(JSON.stringify(raw));ORIGIN_PAGES=JSON.parse(JSON.stringify(raw.pages||[]));}};

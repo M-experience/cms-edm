@@ -1,3 +1,5 @@
+/* police d'origine du slogan (licence achetée par l'EDM) */
+@font-face{font-family:'Kerod Twenty Five';src:url(fonts/kerod-twenty-five.woff2) format('woff2');font-display:swap}
 
 :root{--f-title:Outfit,sans-serif;--f-body:Outfit,system-ui,sans-serif;--f-hand:"Caveat Brush",cursive;--navy:#13395A;--ink:#1D1D36;--coral:#FF5A5F;--mist:#C4CED6;--blue:#5E7CA6;--paper:#fff;--soft:#F3F5F8;--line:#DDE3EA;}
 *{box-sizing:border-box}

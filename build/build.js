@@ -47,7 +47,7 @@ async function buildSite(site,content){
  // ressources
  fs.cpSync(path.join(ROOT,'themes',theme,'img'),path.join(out,'img'),{recursive:true});
  fs.copyFileSync(path.join(ROOT,'render','site.css'),path.join(out,'site.css'));
- fs.copyFileSync(path.join(ROOT,'render','site.js'),path.join(out,'site.js'));fs.copyFileSync(path.join(ROOT,'render','lifeed.js'),path.join(out,'lifeed.js'));
+ fs.copyFileSync(path.join(ROOT,'render','site.js'),path.join(out,'site.js'));fs.copyFileSync(path.join(ROOT,'render','lifeed.js'),path.join(out,'lifeed.js'));fs.mkdirSync(path.join(out,'fonts'),{recursive:true});for(const f of fs.readdirSync(path.join(ROOT,'render','fonts')))fs.copyFileSync(path.join(ROOT,'render','fonts',f),path.join(out,'fonts',f));
  // 404, plan du site, robots, .htaccess (Hostinger / Apache)
  fs.writeFileSync(path.join(out,'404.html'),fix(shell(C,site,{route:'accueil',titre:'Page introuvable',path:''},`<section class="blk"><div class="wrap"><h1>Page introuvable</h1><p>Cette page n'existe pas ou a été déplacée.</p><p><a class="btn" href="/">Retour à l'accueil</a></p></div></section>`,base)));
  fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p=>`<url><loc>${base}${p.path?p.path+'/':''}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod><priority>${!p.path?'1.0':/^master/.test(p.route)?'0.9':/legales|conditions|confidentialite/.test(p.path)?'0.2':'0.7'}</priority></url>`).join('\n')}\n</urlset>\n`);
