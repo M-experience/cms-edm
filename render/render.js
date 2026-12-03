@@ -222,7 +222,7 @@ function norm(C){if(!C)return C;if(ORIGIN_RAW&&C!==ORIGIN_RAW){fillMissing(C,ORI
  S.menu??=[{libelle:"L'école",cible:'page-ecole'},{libelle:'Communication & innovation',cible:'master-cime'},{libelle:'Transition numérique',cible:'master-tnr'},{libelle:'Vie des masters',cible:'page-vie-des-masters'}];
  S.boutons??=[{libelle:'Candidater',cible:'section-etapes'},{libelle:'Contact',cible:'section-contact'}];
  S.partenaire_texte??='En partenariat avec';
- S.qualiopi??={logo:'img/logo-qualiopi.png',mention:'La certification qualité a été délivrée au titre de la catégorie d\'action suivante : actions de formation par apprentissage.',cible:''};
+ S.qualiopi??={logo:'img/logo-qualiopi.png',mention:'Actions de formation par apprentissage',cible:''};
  C.pages??=[];
  C.seeded??=C.pages.map(p=>p.slug);
  for(const op of ORIGIN_PAGES){if(!C.seeded.includes(op.slug)){if(!C.pages.some(p=>p.slug===op.slug)){C.pages.push(clone(op));const mi=S.menu.find(m=>m.libelle.trim().toLowerCase()===(op.menu||op.titre).toLowerCase());if(mi)mi.cible='page-'+op.slug;}C.seeded.push(op.slug);}}
