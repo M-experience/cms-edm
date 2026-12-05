@@ -3,6 +3,19 @@ let ORIGIN_PAGES=[];
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inl=x=>esc(x).replace(/==(.+?)==/g,'<mark class="hl">$1</mark>').replace(/\[([^\]]+)\]\(([^)\s]+)\)\{bouton\}/g,(m,a,u)=>/^(https?:|mailto:|#|\/)/.test(u)?`<a class="mdbtn" href="${u}">${a}</a>`:a).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>/^(https?:|mailto:|#|\/)/.test(u)?`<a href="${u}">${a}</a>`:a);
+/* icône de compétence choisie d'après le libellé (tracés au trait, 24x24) */
+const COMP_ICO=[[/\bIA\b|intelligence artificielle/i,'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'],
+ [/collabor|codesign|co-design|facilit|coop[ée]r/i,'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
+ [/changement/i,'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>'],
+ [/usage|utilisateur|besoin/i,'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'],
+ [/service/i,'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'],
+ [/recherche|analyse|[ée]tude/i,'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'],
+ [/strat[ée]g|planif/i,'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'],
+ [/organisation/i,'<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'],
+ [/contenu|r[ée]dac|[ée]ditor|[ée]criture/i,'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>'],
+ [/projet|transformation|innov/i,'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>']];
+function compIco(c){const f=COMP_ICO.find(([r])=>r.test(c));return `<i class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${f?f[1]:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'}</svg></i>`;}
+
 function md(t){return String(t||'').split(/\n\s*\n/).filter(b=>b.trim()).map(b=>{const L=b.trim().split('\n');
  if(L.every(l=>/^\s*>/.test(l)))return '<blockquote class="callout"><p>'+L.map(l=>inl(l.replace(/^\s*>\s?/,''))).join('<br>')+'</p></blockquote>';
  if(L.every(l=>/^\s*[-•]\s+/.test(l)))return '<ul>'+L.map(l=>'<li>'+inl(l.replace(/^\s*[-•]\s+/,''))+'</li>').join('')+'</ul>';
@@ -196,7 +209,7 @@ function pageMaster(C,m){
  <section class="mhero"><div class="wrap"><span class="eyebrow"${ed(M('surtitre'))}>${esc(m.surtitre)}</span><h1>Master<small><span${ed(M('titre'))}>${esc(m.titre)}</span> (<span${ed(M('sigle'))}>${esc(m.sigle)}</span>)</small></h1><p class="rncp"${ed(['site','rncp'],1)}>${esc(C.site.rncp)}</p></div></section>
  <section class="blk"><div class="wrap">${par(C,M('intro'),'lead')}</div></section>
  <section class="blk alt" style="padding-top:56px"><div class="wrap split" style="align-items:start"><div><h2 class="big"${ed(M('accroche'))}>${esc(m.accroche)}</h2>${par(C,M('description'))}</div>${img(C,M('image'),'img/cours.jpg')}</div></section>
- <section class="blk"><div class="wrap"><h2 class="big">Compétences principales</h2><div class="comp">${m.competences.map((c,i)=>`<div class="ei"><span${ed([...M('competences'),i])}>${esc(c)}</span>${itools(M('competences'),i)}</div>`).join('')}</div>${addBtn(M('competences'),'Nouvelle compétence','+ Ajouter une compétence')}</div></section>
+ <section class="blk"><div class="wrap"><h2 class="big">Compétences principales</h2><div class="comp${C.site.competences_icones?' comp-ico':''}">${m.competences.map((c,i)=>`<div class="ei">${C.site.competences_icones?compIco(c):''}<span${ed([...M('competences'),i])}>${esc(c)}</span>${itools(M('competences'),i)}</div>`).join('')}</div>${addBtn(M('competences'),'Nouvelle compétence','+ Ajouter une compétence')}</div></section>
  <section class="blk alt"><div class="wrap split" style="align-items:start"><div class="infobox"><h3>Informations pratiques</h3><dl>
   <dt>Format</dt><dd>Alternance</dd>${dd('Durée','duree')}${dd('Rythme','rythme',1)}${dd('Campus','campus')}${dd('Prérequis','prerequis')}${dd('Rentrée','rentree')}${dd('Rendus et soutenances','soutenances',1)}${dd('Responsables','responsables')}</dl></div>
   <div><h2 class="big">Prêt·e à te lancer ?</h2><p>Vous souhaitez en savoir plus ? Prenez contact avec l'équipe pédagogique.</p>${btnLink(C,['communs','liens','candidature'],'btn coral')} ${btnLink(C,['communs','liens','contact'],'btn')}</div></div></section>
