@@ -176,6 +176,8 @@ async function openImagePicker(p,logos){const LIST=logos?[...LOGOS,...IMAGES]:IM
   if(error){st.textContent='Envoi refusé : '+error.message;return;}
   pick(sb.storage.from('medias').getPublicUrl(SITE.id+'/'+name).data.publicUrl);toast('Image envoyée');};
 }
+/* --- image choisie à la main pour un post LinkedIn --- */
+function liSetImg(box,id,url){const ip=JSON.parse(box.dataset.ip);const o={...(get(DRAFT,ip)||{})};if(url)o[id]=url;else delete o[id];set(DRAFT,ip,o);dirty=true;editStatus();histCommit();box.dataset.images=JSON.stringify(o);delete box.dataset.ready;window.liFeedInit(box.parentNode);toast(url?'Image du post enregistrée (prise en compte à la publication)':'Image d\'origine rétablie');}
 /* --- glisser-déposer de fichiers image depuis l'ordinateur --- */
 async function uploadMedia(f){
  const name=Date.now().toString(36)+Math.random().toString(36).slice(2,5)+'-'+slugify(f.name.replace(/\.[^.]+$/,''))+(f.name.match(/\.[^.]+$/)||[''])[0].toLowerCase();
@@ -184,6 +186,7 @@ async function uploadMedia(f){
 function dropTarget(el){
  if(el?.closest&&$('#upF')&&el.closest('#modal')){const m=el.closest('#modal').querySelector('.modal')||el.closest('#modal');return {el:m,kind:'picker'};}
  if(!el||!el.closest||!el.closest('.site.editing'))return null;
+ const lc=el.closest('.li-native .lin-card');if(lc)return {el:lc,kind:'liimg',box:lc.closest('.li-native'),id:lc.dataset.id};
  const im=el.closest('[data-imgp]');if(im)return {el:im,kind:'img',p:JSON.parse(im.dataset.imgp)};
  const ins=el.closest('.inserter');if(ins){const b=ins.querySelector('[data-ins]');return {el:ins,kind:'sec',at:+b.dataset.ins,sp:JSON.parse(b.dataset.sp)};}
  const s=el.closest('.esec');if(s)return {el:s,kind:'sec',at:+s.dataset.si+1,sp:JSON.parse(s.dataset.sp)};
@@ -203,6 +206,7 @@ document.addEventListener('drop',async ev=>{if(!hasFiles(ev)||!document.querySel
  if(files.some(f=>f.size>20e6)){toast('Image trop lourde (20 Mo maximum)');return;}
  toast(files.length>1?'Envoi de '+files.length+' images...':'Envoi de l\'image...');
  try{const urls=[];for(const f of files)urls.push(await uploadMedia(f));
+  if(d.kind==='liimg'){liSetImg(d.box,d.id,urls[0]);return;}
   if(d.kind==='picker'){PICKER_PICK&&PICKER_PICK(urls[0]);toast('Image envoyée');return;}
   if(d.kind==='img'){set(DRAFT,d.p,urls[0]);toast('Image remplacée');}
   else{const arr=ensureSections(d.sp);arr.splice(d.at,0,{type:'galerie',id:'bloc'+Date.now().toString(36),titre:'',items:urls.map(u=>({image:u,legende:''}))});toast(urls.length>1?'Images ajoutées':'Image ajoutée');}
@@ -292,6 +296,9 @@ function bindEditOnce(){
   if(t.closest('.editing summary'))e.preventDefault();
   const b=t.closest('button,[data-imgp]');if(!b)return;
   if(b.dataset.open){window.open(b.dataset.open,'_blank','noopener');return;}
+ if(b.dataset.liimg||b.dataset.liimgdel){const box=b.closest('.li-native');const id=b.dataset.liimg||b.dataset.liimgdel;
+  if(b.dataset.liimgdel){liSetImg(box,id,null);return;}
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{const f=inp.files[0];if(!f)return;if(f.size>20e6){toast('Image trop lourde (20 Mo maximum)');return;}toast('Envoi de l\'image...');try{liSetImg(box,id,await uploadMedia(f));}catch(err){toast('Envoi refusé : '+(err.message||err));}};inp.click();return;}
  if(b.dataset.limask){const box=b.closest('.li-native');const sp=JSON.parse(box.dataset.sp);let m=(get(DRAFT,sp)||[]).map(String);const id=b.dataset.limask;m=m.includes(id)?m.filter(x=>x!==id):[...m,id];set(DRAFT,sp,m);dirty=true;editStatus();histCommit();box.dataset.masques=JSON.stringify(m);delete box.dataset.ready;window.liFeedInit(box.parentNode);toast(m.includes(id)?'Post masqué (pris en compte à la publication)':'Post de nouveau affiché');return;}
  if(b.dataset.hist&&!b.closest('.rtb')){histGo(b.dataset.hist==='undo'?-1:1);return;}
   if(b.id==='eSave'){saveDraft('brouillon');return;}
