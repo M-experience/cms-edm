@@ -208,7 +208,7 @@ function pageMaster(C,m){
  const CI=!!C.site.competences_icones,COMP=`<section class="blk${CI?' comp-band':''}"><div class="wrap"><h2 class="big">Compétences principales</h2><div class="comp${C.site.competences_icones?' comp-ico':''}">${m.competences.map((c,i)=>`<div class="ei">${C.site.competences_icones?compIco(c):''}<span${ed([...M('competences'),i])}>${esc(c)}</span>${itools(M('competences'),i)}</div>`).join('')}</div>${addBtn(M('competences'),'Nouvelle compétence','+ Ajouter une compétence')}</div></section>`;
  return header(C)+`
  <section class="mhero"><div class="wrap"><span class="eyebrow"${ed(M('surtitre'))}>${esc(m.surtitre)}</span><h1>Master<small><span${ed(M('titre'))}>${esc(m.titre)}</span> (<span${ed(M('sigle'))}>${esc(m.sigle)}</span>)</small></h1><p class="rncp"${ed(['site','rncp'],1)}>${esc(C.site.rncp)}</p></div></section>
- <section class="blk"><div class="wrap">${par(C,M('intro'),'lead')}</div></section>
+ <section class="blk${CI?' intro-tight':''}"><div class="wrap">${par(C,M('intro'),'lead')}</div></section>
  <section class="blk alt" style="padding-top:56px"><div class="wrap split" style="align-items:start"><div><h2 class="big"${ed(M('accroche'))}>${esc(m.accroche)}</h2>${par(C,M('description'))}</div>${img(C,M('image'),'img/cours.jpg')}</div></section>
 ${COMP}
  <section class="blk alt"><div class="wrap split" style="align-items:start"><div class="infobox"><h3>Informations pratiques</h3><dl>
