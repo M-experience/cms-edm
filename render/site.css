@@ -619,3 +619,6 @@ a.mdbtn:hover{filter:brightness(.93)}
 @media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}.foot2{padding:32px 22px 48px}}
 @media(min-width:821px) and (max-width:1100px){.site header.top .wrap{flex-wrap:wrap;height:auto;padding-top:14px;padding-bottom:10px;row-gap:6px}.site header.top nav{order:3;width:100%;justify-content:flex-start}.site header.top nav a{max-width:none}.navcta,.hlogos{margin-left:auto}}
 @media(max-width:820px){.comp.comp-ico{grid-template-columns:1fr;gap:16px}}
+section.blk.comp-band{background:#E9EFF6;padding:44px 0}
+.comp-band h2.big{margin-bottom:6px}
+.comp-band .comp-ico .cico{background:#fff}
