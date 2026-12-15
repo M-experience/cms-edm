@@ -2,7 +2,7 @@
 // Variables : SUPABASE_URL, SUPABASE_SERVICE_KEY, FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, SITE (facultatif : identifiant d'un site)
 const fs=require('fs'),path=require('path');
 const ASSET_V=require('crypto').createHash('md5').update(require('fs').readFileSync(require('path').join(__dirname,'../render/site.css'))+require('fs').readFileSync(require('path').join(__dirname,'../render/lifeed.js'))+require('fs').readFileSync(require('path').join(__dirname,'../render/site.js'))).digest('hex').slice(0,8);
-const PREVIEW_HOST='apercu.ecole-edm.fr',PREVIEW_DIR='/public_html/apercu';
+const PREVIEW_HOST='apercu.ecole-edm.fr',PREVIEW_DIR='/apercu';
 const R=require('../render/render.js');
 const URL_=process.env.SUPABASE_URL||'https://gtletlvgbjqqjnmhjdfd.supabase.co';
 const KEY=process.env.SUPABASE_SERVICE_KEY;
