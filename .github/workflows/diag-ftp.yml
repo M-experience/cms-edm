@@ -1,0 +1,9 @@
+name: diag-ftp
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in 194.164.74.159 ftp.ecole-edm.fr; do for p in 21 65002; do timeout 15 nc -vz -w 10 $h $p && echo "OK $h:$p" || echo "KO $h:$p"; done; done
+          curl -s https://api.ipify.org; echo
