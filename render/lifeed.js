@@ -10,6 +10,9 @@ function fdate(s){const d=new Date(String(s).replace(' ','T'));return isNaN(d)?'
 function prep(posts){
  // regroupe les republications d'un même post (même adresse) et garde l'original
  const by={};posts.forEach(p=>{const k=key(p.post_url);const cur=by[k];if(!cur||(cur.reposted==='1'&&p.reposted!=='1'))by[k]=p;else if(!(cur.thumbnail_url||cur.thumbnail)&&(p.thumbnail_url||p.thumbnail))by[k]={...cur,thumbnail_url:p.thumbnail_url||p.thumbnail};});
+ // second filet : même jour et même début de texte = même post (identifiants LinkedIn différents selon la source)
+ const tx=p=>String(p.post_date_time).slice(0,10)+'|'+String(p.raw_text||p.description_raw||'').replace(/\s+/g,' ').trim().slice(0,60).toLowerCase();
+ const seen={};Object.keys(by).forEach(k=>{const t=tx(by[k]);if(t.length<16)return;if(seen[t]){const a=by[seen[t]],b=by[k];if(!(a.thumbnail_url||a.thumbnail)&&(b.thumbnail_url||b.thumbnail))a.thumbnail_url=b.thumbnail_url||b.thumbnail;delete by[k];}else seen[t]=k;});
  return Object.values(by).sort((a,b)=>String(b.post_date_time).localeCompare(String(a.post_date_time)));}
 function card(p,edit,hidden,custom){
  const txt=(p.raw_text||p.description_raw||'').trim();const short=txt.length>320?txt.slice(0,300).replace(/\s+\S*$/,'')+'…':txt;
