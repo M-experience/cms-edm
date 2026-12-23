@@ -1,4 +1,5 @@
-/* Cms-Edm : fil LinkedIn natif, alimenté par les données SociableKIT (synchronisées par leur service),
+/* Cms-Edm : fil LinkedIn natif, alimenté par les données SociableKIT (synchronisées par leur service)
+   et par les posts ajoutés à la main ou par le skill de mise à jour (champ « ajouts » de la section),
    dédoublonné, classé par année, avec posts masquables depuis l'éditeur. */
 (function(){
 const FEED='https://data.accentapi.com/feed/';
@@ -8,7 +9,7 @@ const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.',
 function fdate(s){const d=new Date(String(s).replace(' ','T'));return isNaN(d)?'':d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear();}
 function prep(posts){
  // regroupe les republications d'un même post (même adresse) et garde l'original
- const by={};posts.forEach(p=>{const k=key(p.post_url);const cur=by[k];if(!cur||(cur.reposted==='1'&&p.reposted!=='1'))by[k]=p;});
+ const by={};posts.forEach(p=>{const k=key(p.post_url);const cur=by[k];if(!cur||(cur.reposted==='1'&&p.reposted!=='1'))by[k]=p;else if(!(cur.thumbnail_url||cur.thumbnail)&&(p.thumbnail_url||p.thumbnail))by[k]={...cur,thumbnail_url:p.thumbnail_url||p.thumbnail};});
  return Object.values(by).sort((a,b)=>String(b.post_date_time).localeCompare(String(a.post_date_time)));}
 function card(p,edit,hidden,custom){
  const txt=(p.raw_text||p.description_raw||'').trim();const short=txt.length>320?txt.slice(0,300).replace(/\s+\S*$/,'')+'…':txt;
@@ -21,11 +22,12 @@ function card(p,edit,hidden,custom){
   ${edit?`<div class="lin-tools"><button type="button" class="lin-mask" data-limask="${E(p.id)}">${hidden?'Afficher sur le site':'Masquer sur le site'}</button><button type="button" class="lin-mask" data-liimg="${E(p.id)}">${img?'Changer l\'image':'Ajouter une image'}</button>${custom?`<button type="button" class="lin-mask" data-liimgdel="${E(p.id)}">Image d\'origine</button>`:''}</div>`:''}</div></article>`;}
 async function init(el){
  if(el.dataset.ready)return;el.dataset.ready='1';
- const id=el.dataset.sk,edit=!!el.closest('.editing');let masques=[],images={};try{masques=JSON.parse(el.dataset.masques||'[]');images=JSON.parse(el.dataset.images||'{}')||{};}catch(e){}
+ const id=el.dataset.sk,edit=!!el.closest('.editing');let masques=[],images={},ajouts=[];try{masques=JSON.parse(el.dataset.masques||'[]');images=JSON.parse(el.dataset.images||'{}')||{};ajouts=JSON.parse(el.dataset.ajouts||'[]')||[];}catch(e){}
  // plusieurs fils possibles (fil actuel puis anciens fils servant d'archive) : fusionnés et dédoublonnés
  const ids=String(id).split(/[^0-9]+/).filter(Boolean);let all=[];
  await Promise.all(ids.map(async(x,i)=>{try{const r=await fetch(FEED+x+'.json?nocache='+Math.floor(Date.now()/600000));const d=r.ok?await r.json():null;if(d&&Array.isArray(d.posts))all[i]=d.posts;}catch(e){}}));
- const data={posts:[].concat(...all.filter(Boolean))};
+ // posts relevés directement sur LinkedIn (skill de mise à jour), en complément des fils SociableKIT
+ const data={posts:[].concat(...all.filter(Boolean),ajouts)};
  if(!data.posts.length){el.innerHTML='<p class="lin-empty">Les publications LinkedIn ne peuvent pas être affichées pour le moment.</p>';return;}
  let posts=prep(data.posts);if(!edit)posts=posts.filter(p=>!masques.includes(String(p.id)));
  const years=[...new Set(posts.map(p=>String(p.post_date_time).slice(0,4)))].filter(Boolean);
