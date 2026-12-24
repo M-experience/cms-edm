@@ -29,8 +29,10 @@ async function init(el){
  // plusieurs fils possibles (fil actuel puis anciens fils servant d'archive) : fusionnés et dédoublonnés
  const ids=String(id).split(/[^0-9]+/).filter(Boolean);let all=[];
  await Promise.all(ids.map(async(x,i)=>{try{const r=await fetch(FEED+x+'.json?nocache='+Math.floor(Date.now()/600000));const d=r.ok?await r.json():null;if(d&&Array.isArray(d.posts))all[i]=d.posts;}catch(e){}}));
+ // archive locale des fils SociableKIT (copie de précaution, hébergée avec le site)
+ let archive=[];for(const u of [new URL('img/linkedin/archive/archive.json',document.baseURI).href,'https://ecole-edm.fr/img/linkedin/archive/archive.json']){try{const r=await fetch(u);if(r.ok){const d=await r.json();if(Array.isArray(d)){archive=d;break;}}}catch(e){}}
  // posts relevés directement sur LinkedIn (skill de mise à jour), en complément des fils SociableKIT
- const data={posts:[].concat(...all.filter(Boolean),ajouts)};
+ const data={posts:[].concat(...all.filter(Boolean),ajouts,archive)};
  if(!data.posts.length){el.innerHTML='<p class="lin-empty">Les publications LinkedIn ne peuvent pas être affichées pour le moment.</p>';return;}
  let posts=prep(data.posts);if(!edit)posts=posts.filter(p=>!masques.includes(String(p.id)));
  const years=[...new Set(posts.map(p=>String(p.post_date_time).slice(0,4)))].filter(Boolean);
